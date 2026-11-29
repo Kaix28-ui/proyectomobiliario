@@ -158,5 +158,10 @@
     status.textContent = 'Se abrió WhatsApp. Elige destinatario y confirma el envío.';
   });
 
-  showPage(0);
+  // Si el navegador vuelve atrás sin caché, restaurar también la pantalla exterior.
+  document.querySelector('.ar-entry').addEventListener('click', () => {
+    history.replaceState(history.state, '', '#exterior');
+    document.getElementById('ambience')?.pause();
+  });
+  showPage(location.hash === '#exterior' ? 1 : 0);
 })();
