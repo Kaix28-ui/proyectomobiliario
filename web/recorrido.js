@@ -4,8 +4,6 @@
   const dialog = byId('tour');
   const motion = byId('motion');
   const status = byId('tour-status');
-  const audio = byId('ambience');
-  const soundButtons = document.querySelectorAll('.ambient');
   let viewer;
   let generation = 0;
   let timeout;
@@ -15,22 +13,6 @@
   let lastReading = 0;
   const wrapAngle = angle => ((angle + 180) % 360 + 360) % 360 - 180;
   const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
-
-  function updateAudio() {
-    soundButtons.forEach(button => {
-      button.textContent = audio.paused ? 'Activar ambiente' : 'Silenciar ambiente';
-      button.setAttribute('aria-pressed', String(!audio.paused));
-    });
-  }
-  audio.volume = 0.35;
-  soundButtons.forEach(button => button.addEventListener('click', async () => {
-    if (!audio.paused) return audio.pause();
-    try { await audio.play(); }
-    catch { button.textContent = 'Reintentar audio'; }
-  }));
-  audio.addEventListener('play', updateAudio);
-  audio.addEventListener('pause', updateAudio);
-  document.addEventListener('visibilitychange', () => { if (document.hidden) audio.pause(); });
 
   function stopMotion() {
     generation++;

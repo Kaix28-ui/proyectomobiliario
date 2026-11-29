@@ -18,7 +18,7 @@
     </header>
     <div class="progress" aria-label="Progreso de la experiencia"><div class="progress-top"><strong id="step-title">Bienvenida</strong><span id="step-label">Paso 1 de 4</span></div><div class="segments" aria-hidden="true"><div class="seg active"></div><div class="seg"></div><div class="seg"></div><div class="seg"></div></div></div>
     <main>
-      <div id="ambient-controls" hidden><button class="small-btn ambient" type="button" aria-pressed="false">Activar ambiente</button></div>
+      <div id="ambient-controls" hidden><button class="small-btn ambient" type="button" aria-pressed="false"><span aria-hidden="true">🔇</span> <span>Activar música</span></button></div>
       <section class="screen active" data-screen="0" aria-label="Pantalla de bienvenida">
         <div class="eyebrow">Explora tu futura vivienda</div><h1 class="heading">Imagina tu hogar<br>antes de construirlo.</h1><p class="lede">Descubre cómo podría verse una casa en tu lote: gírala, mira las habitaciones y conoce sus acabados desde tu celular.</p>
         <div class="card">
@@ -106,7 +106,7 @@
   <dialog id="tour" aria-labelledby="tour-name">
     <div class="tour-bar"><strong id="tour-name"></strong><button class="small-btn" id="exit-tour" type="button">Volver al interior</button></div>
     <div id="panorama"></div>
-    <div class="tour-bar"><button class="small-btn" id="motion" type="button" aria-pressed="false">Activar giro del celular</button><button class="small-btn ambient" type="button" aria-pressed="false">Activar ambiente</button></div>
+    <div class="tour-bar"><button class="small-btn" id="motion" type="button" aria-pressed="false">Activar giro del celular</button><button class="small-btn ambient" type="button" aria-pressed="false"><span aria-hidden="true">🔇</span> <span>Activar música</span></button></div>
     <p id="tour-status" role="status">Arrastra para mirar alrededor.</p>
   </dialog>
   <audio id="ambience" src="assets/ambiente.mp3" loop preload="none"></audio>

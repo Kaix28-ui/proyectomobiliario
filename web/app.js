@@ -14,6 +14,51 @@
   const infoBox = document.getElementById('info-box');
   let index = 0;
 
+  const audio = document.getElementById('ambience');
+  const soundButtons = [...document.querySelectorAll('.ambient')];
+  const musicKey = 'inmotech.music.enabled';
+  let musicEnabled = true;
+  let leavingPage = false;
+  try { musicEnabled = sessionStorage.getItem(musicKey) !== 'off'; } catch {}
+  try { audio.volume = 0.25; } catch {}
+
+  function updateMusicButtons() {
+    const playing = !audio.paused && !audio.ended;
+    for (const button of soundButtons) {
+      button.children[0].textContent = playing ? '🔊' : '🔇';
+      button.children[1].textContent = playing ? 'Desactivar música' : 'Activar música';
+      button.setAttribute('aria-pressed', String(playing));
+    }
+  }
+
+  function playMusic() {
+    if (index === 0 || !musicEnabled || leavingPage || document.hidden) return;
+    // Invoke play directly during the tap. A rejected start leaves the manual control available.
+    audio.play().catch(updateMusicButtons);
+  }
+
+  for (const button of soundButtons) {
+    button.addEventListener('click', () => {
+      musicEnabled = audio.paused;
+      try { sessionStorage.setItem(musicKey, musicEnabled ? 'on' : 'off'); } catch {}
+      if (musicEnabled) playMusic();
+      else audio.pause();
+      updateMusicButtons();
+    });
+  }
+  for (const event of ['play', 'playing', 'pause', 'ended', 'error']) {
+    audio.addEventListener(event, updateMusicButtons);
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) audio.pause();
+    else playMusic();
+  });
+  window.addEventListener('pagehide', () => { leavingPage = true; audio.pause(); });
+  window.addEventListener('pageshow', event => {
+    leavingPage = false;
+    if (event.persisted) playMusic();
+  });
+
   const info = {
     lavanderia: ['Lavandería', 'Un camino de piedras conecta la terraza con la lavandería del jardín lateral. Tiene una lavadora frontal, una secadora apilada y una tina de lavado. Mide aproximadamente 2,20 × 2,40 m por fuera.'],
     sala: ['Sala', 'Zona de estar amueblada con sofá, mesa de centro y área para televisión. Acabados y mobiliario de referencia.'],
@@ -53,6 +98,7 @@
   }
 
   function showPage(i) {
+    const previous = index;
     index = Math.max(0, Math.min(3, i));
     sections.forEach((el, n) => el.classList.toggle('active', n === index));
     steps.forEach((el, n) => el.classList.toggle('active', n <= index));
@@ -61,8 +107,14 @@
     document.getElementById('counter').textContent = `${index + 1} / 4`;
     back.hidden = index === 0;
     next.textContent = ['Ver maqueta 3D →', 'Explorar interior →', 'Solicitar cotización →', 'Volver al inicio ↻'][index];
-    document.getElementById("ambient-controls").hidden = index !== 1 && index !== 2;
-    if (index === 0 || index === 3) document.getElementById("ambience").pause();
+    document.getElementById("ambient-controls").hidden = index === 0;
+    if (index === 0) {
+      audio.pause();
+      if (audio.currentTime) audio.currentTime = 0;
+    } else if (previous === 0) {
+      playMusic();
+    }
+    updateMusicButtons();
     closeDetail();
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
@@ -161,7 +213,7 @@
   // Si el navegador vuelve atrás sin caché, restaurar también la pantalla exterior.
   document.querySelector('.ar-entry').addEventListener('click', () => {
     history.replaceState(history.state, '', '#exterior');
-    document.getElementById('ambience')?.pause();
+    audio.pause();
   });
   showPage(location.hash === '#exterior' ? 1 : 0);
 })();
