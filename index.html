@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f5f8f4" />
+  <meta name="description" content="Prototipo interactivo de InmoTech Chiriquí: Casa Modelo A, exterior, interior y cotización." />
+  <title>InmoTech Chiriquí · Casa Modelo A</title>
+  <script type="module" src="vendor/model-viewer.min.js"></script>
+  <link rel="stylesheet" href="vendor/pannellum.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="top">
+      <div class="brand"><div class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 10.2 12 3l9 7.2V21H3V10.2Z"/><path d="M9 21v-7h6v7"/></svg></div><div><div class="brand-name">InmoTech Chiriquí</div><div class="brand-small">Boquete Country Club · Casa Modelo A</div></div></div>
+      <div class="top-chip">Prototipo web</div>
+    </header>
+    <div class="progress" aria-label="Progreso de la experiencia"><div class="progress-top"><strong id="step-title">Bienvenida</strong><span id="step-label">Paso 1 de 4</span></div><div class="segments" aria-hidden="true"><div class="seg active"></div><div class="seg"></div><div class="seg"></div><div class="seg"></div></div></div>
+    <main>
+      <div id="ambient-controls" hidden><button class="small-btn ambient" type="button" aria-pressed="false"><span aria-hidden="true">🔇</span> <span>Activar música</span></button></div>
+      <section class="screen active" data-screen="0" aria-label="Pantalla de bienvenida">
+        <div class="eyebrow">Explora tu futura vivienda</div><h1 class="heading">Imagina tu hogar<br>antes de construirlo.</h1><p class="lede">Descubre cómo podría verse una casa en tu lote: gírala, mira las habitaciones y conoce sus acabados desde tu celular.</p>
+        <div class="card">
+          <div class="hero"><span class="hero-note">Casa Modelo A · 2 habitaciones</span><img src="assets/casa-exterior.webp" data-poster="exterior" alt="Maqueta exterior de la Casa Modelo A"/></div>
+          <div class="stats"><div class="stat"><strong>2</strong><span>habitaciones</span></div><div class="stat"><strong>1</strong><span>baño</span></div><div class="stat"><strong>3D</strong><span>interactivo</span></div></div>
+        </div>
+        <p class="muted">Esta es una representación conceptual para el proyecto universitario. No corresponde a planos constructivos aprobados.</p>
+      </section>
+      <section class="screen" data-screen="1" aria-label="Pantalla exterior 3D">
+        <div class="card"><div class="card-title"><div><h2>Casa Modelo A</h2><p>Modelo exterior interactivo</p></div><span class="tag">EXTERIOR</span></div>
+          <div class="viewer" id="exterior-wrap"><img class="fallback" data-poster="exterior" src="assets/casa-exterior.webp" alt="Vista previa del exterior de la casa" />
+            <model-viewer id="exterior-model" src="assets/casa-exterior.glb?v=2.0" alt="Casa Modelo A con techo gris, fachada verde azulada y terraza" camera-controls camera-orbit="30deg 63deg auto" shadow-intensity=".85" shadow-softness=".65" exposure=".78" interaction-prompt="none" touch-action="pan-y"></model-viewer>
+            <span class="view-label">Vista exterior</span><div class="toolbar"><button class="small-btn" id="reset-exterior" type="button" aria-label="Reiniciar vista exterior">↻ Reiniciar</button></div><span class="viewer-hint">Desliza para girar · Pellizca para ampliar</span>
+          </div>
+          <p><a class="primary ar-entry" href="ar.html">Ver en realidad aumentada</a></p>
+          <details class="dimensions">
+            <summary>Ver medidas exteriores</summary>
+            <figure>
+              <svg viewBox="0 0 365 268" role="img" aria-labelledby="planta-title planta-desc">
+                <title id="planta-title">Planta acotada de la Casa Modelo A</title>
+                <desc id="planta-desc">Muros exteriores de 9,85 metros de ancho por 7,63 de fondo. Plataforma de terraza de 6,95 por 2,93 metros, al frente y a la derecha. Anexo de lavandería de 2,20 por 2,40 metros con acceso por un camino de piedras desde la terraza.</desc>
+                <rect x="45" y="43" width="197" height="152.6" fill="#dfebe1" stroke="#396956" stroke-width="2"/>
+                <rect x="249.5" y="85.8" width="44" height="48" fill="#d1e6ed" stroke="#527582" stroke-width="2"/>
+                <path d="M268.7 135v54" stroke="#ae9f8d" stroke-width="23" stroke-dasharray="6 1.5"/>
+                <rect x="168" y="189.8" width="139" height="58.6" fill="#eee3d2" stroke="#816546" stroke-width="2"/>
+                <g fill="none" stroke="#56685e" stroke-width="1.4">
+                  <path d="M45 31V20m0 5h197m0 -5v11 M32 43H21m5 0v152.6m-5 0h11"/>
+                  <path d="M318 189.8h11m-5 0v58.6m-6 0h11"/>
+                </g>
+                <g text-anchor="middle" fill="#284d3a" font-family="system-ui,sans-serif" font-size="15">
+                  <text x="144" y="18">9,85 m</text>
+                  <text transform="translate(19 119) rotate(-90)">7,63 m</text>
+                  <text x="277" y="54" font-weight="600">Lavandería</text>
+                  <text x="277" y="73">2,20 × 2,40 m</text>
+                  <text x="144" y="118" font-weight="600">Vivienda</text>
+                  <text x="237" y="216" font-weight="600">Terraza</text>
+                  <text x="237" y="237">6,95 m</text>
+                  <text transform="translate(345 219) rotate(-90)">2,93 m</text>
+                </g>
+              </svg>
+              <figcaption>Vista superior. Medidas aproximadas de los muros de la vivienda, el anexo de lavandería y la plataforma de la terraza, tomadas de la maqueta. Se excluyen aleros, escalones y jardín.</figcaption>
+            </figure>
+          </details>
+          <div class="benefits"><div class="benefit"><div class="circle">↻</div><strong>Gira 360°</strong><p>Con un dedo</p></div><div class="benefit"><div class="circle">⌕</div><strong>Acércate</strong><p>Con dos dedos</p></div><div class="benefit"><div class="circle">⌂</div><strong>Ver interior</strong><p>Sin techo</p></div></div>
+        </div>
+      </section>
+      <section class="screen" data-screen="2" aria-label="Pantalla interior 3D">
+        <div class="card"><div class="card-title"><div><h2>Casa Modelo A</h2><p>Distribución interior sin techo</p></div><span class="tag">INTERIOR</span></div>
+          <div class="viewer" id="interior-wrap"><img class="fallback" data-poster="interior" src="assets/casa-interior.webp" alt="Vista previa del interior de la casa" />
+            <model-viewer id="interior-model" src="assets/casa-interior.glb?v=2.0" alt="Casa Modelo A sin techo, con dos dormitorios, baño, sala, comedor, cocina, terraza y lavandería" camera-controls camera-orbit="35deg 38deg auto" shadow-intensity=".82" shadow-softness=".65" exposure=".80" interaction-prompt="none" touch-action="pan-y">
+              <button type="button" class="hotspot" slot="hotspot-sala" data-position="-3.15m 1.48m 1.15m" data-normal="0m 1m 0m" data-place="sala" title="Sala" aria-label="Punto 1: sala">1</button>
+              <button type="button" class="hotspot" slot="hotspot-cocina" data-position="3.90m 1.82m 0.50m" data-normal="0m 1m 0m" data-place="cocina" title="Cocina" aria-label="Punto 2: cocina">2</button>
+              <button type="button" class="hotspot" slot="hotspot-terraza" data-position="4.45m 1.42m 4.25m" data-normal="0m 1m 0m" data-place="terraza" title="Terraza" aria-label="Punto 3: terraza">3</button>
+              <button type="button" class="hotspot" slot="hotspot-habitacion1" data-position="-3.15m 1.52m -2.72m" data-normal="0m 1m 0m" data-place="habitacion1" title="Dormitorio principal" aria-label="Punto 4: dormitorio principal">4</button>
+              <button type="button" class="hotspot" slot="hotspot-bano" data-position="-0.38m 1.47m -2.50m" data-normal="0m 1m 0m" data-place="bano" title="Baño" aria-label="Punto 5: baño">5</button>
+              <button type="button" class="hotspot" slot="hotspot-habitacion2" data-position="2.65m 1.52m -2.78m" data-normal="0m 1m 0m" data-place="habitacion2" title="Segundo dormitorio" aria-label="Punto 6: segundo dormitorio">6</button>
+              <button type="button" class="hotspot" slot="hotspot-lavanderia" data-position="6.15m 2.55m -1.32m" data-normal="0m 1m 0m" data-place="lavanderia" title="Lavandería" aria-label="Punto 7: lavandería">7</button>
+            </model-viewer>
+            <span class="view-label">Vista interior sin techo</span><div class="toolbar"><button class="small-btn" type="button" id="toggle-hotspots" aria-pressed="false">Ocultar puntos</button><button class="small-btn" id="reset-interior" type="button" aria-label="Reiniciar vista interior">↻ Reiniciar</button></div><div class="detail-card" id="detail-card" role="region" aria-label="Información del espacio seleccionado" aria-live="polite" hidden>
+              <button class="detail-close" id="detail-close" type="button" aria-label="Cerrar información">×</button>
+              <span class="detail-eyebrow">Punto informativo</span>
+              <strong class="detail-title" id="detail-title"></strong>
+              <p class="detail-text" id="detail-text"></p>
+              <button class="small-btn" id="open-tour" type="button">Ver en 360°</button>
+            </div><span class="viewer-hint">Toca los puntos para ver detalles</span>
+          </div>
+          <div class="info-guide">Toca un número de la casa o el nombre de la habitación: la ficha aparecerá en el visor. También puedes ocultar los puntos y explorar la maqueta libremente.</div>
+          <div class="info-tabs" id="info-tabs"><button class="info-tab" data-place="sala"><span>1</span>Sala</button><button class="info-tab" data-place="cocina"><span>2</span>Cocina</button><button class="info-tab" data-place="terraza"><span>3</span>Terraza</button><button class="info-tab" data-place="habitacion1"><span>4</span>Dormitorio principal</button><button class="info-tab" data-place="bano"><span>5</span>Baño</button><button class="info-tab" data-place="habitacion2"><span>6</span>Segundo dormitorio</button><button class="info-tab" data-place="lavanderia"><span>7</span>Lavandería</button></div>
+          <div class="info-box" id="info-box" aria-live="polite"><strong id="info-name"></strong><p id="info-desc"></p></div>
+        </div>
+      </section>
+      <section class="screen" data-screen="3" aria-label="Pantalla de cotización">
+        <div class="card"><div class="eyebrow">¿Te interesa esta vivienda?</div><h2 class="form-title">Solicita información sobre la Casa Modelo A.</h2><p class="form-sub">Completa tus datos para preparar un mensaje de consulta sobre la vivienda y los acabados.</p>
+          <form id="lead-form" class="form-grid"><div class="form-field"><label for="lead-name">Nombre completo</label><input id="lead-name" name="name" autocomplete="name" placeholder="Escribe tu nombre" required maxlength="100" /></div><div class="form-field"><label for="lead-email">Correo electrónico</label><input type="email" id="lead-email" name="email" autocomplete="email" placeholder="tu@correo.com" required maxlength="120" /></div><div class="form-field"><label for="lead-phone">Teléfono</label><input type="tel" id="lead-phone" name="phone" autocomplete="tel" placeholder="Ej. +507 6000-0000" required minlength="7" maxlength="25" /></div><label class="consent"><input type="checkbox" id="lead-consent" required/> <span>Autorizo preparar esta consulta con los datos que he escrito. Ningún dato se envía ni se almacena automáticamente en esta demostración.</span></label><button type="submit" class="primary">Preparar solicitud</button></form>
+          <div class="message" id="prepared-message" aria-live="polite"></div>
+          <div class="action-row" style="margin-top:12px"><button type="button" class="outline" id="copy-message" disabled>Copiar mensaje</button><button type="button" class="primary" id="whatsapp-message" disabled>WhatsApp</button></div>
+          <div class="status" id="form-status" role="status"></div>
+          <p class="muted">Modo demostración: la página no tiene una base de datos ni número de agente configurado. WhatsApp abre el mensaje para elegir el destinatario; el usuario debe confirmar su envío.</p>
+        </div>
+      </section>
+    </main>
+    <footer class="nav" aria-label="Navegación de pantallas"><button class="outline" id="back" type="button" hidden>Atrás</button><div class="counter" id="counter">1 / 4</div><button class="primary" id="next" type="button">Ver maqueta 3D →</button></footer>
+    <div class="foot">Proyecto universitario · Prototipo conceptual · InmoTech Chiriquí</div>
+  </div>
+  <dialog id="tour" aria-labelledby="tour-name">
+    <div class="tour-bar"><strong id="tour-name"></strong><button class="small-btn" id="exit-tour" type="button">Volver al interior</button></div>
+    <div id="panorama"></div>
+    <div class="tour-bar"><button class="small-btn" id="motion" type="button" aria-pressed="false">Activar giro del celular</button><button class="small-btn ambient" type="button" aria-pressed="false"><span aria-hidden="true">🔇</span> <span>Activar música</span></button></div>
+    <p id="tour-status" role="status">Arrastra para mirar alrededor.</p>
+  </dialog>
+  <audio id="ambience" src="assets/ambiente.mp3" loop preload="none"></audio>
+  <script defer src="vendor/pannellum.js"></script>
+  <script defer src="recorrido.js"></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
