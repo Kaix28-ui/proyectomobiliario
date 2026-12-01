@@ -1,5 +1,4 @@
-INMOTECH CHIRIQUÍ — PROYECTO WEB CORREGIDO
-
+INMOTECH CHIRIQUÍ — PROYECTO WEB 
 ARCHIVOS WEB:
 - index.html: estructura de las cuatro pantallas
 - styles.css: CSS adaptable para móvil, tableta y escritorio
